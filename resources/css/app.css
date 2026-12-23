@@ -1,0 +1,29 @@
+/* 1) Bootstrap 5 CSS (paket npm) */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* 2) Bootstrap Icons (paket npm) */
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* 3) Tailwind directives — letakkan setelah import lain agar Tailwind utilities / preflight
+      dapat menimpa bila perlu (Tailwind sebaiknya berada setelah CSS library) */
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+/* 4) Tailwind scan/source directives (sesuaikan path jika perlu) */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* 5) Theme CSS variables (gunakan :root, bukan @theme) */
+:root {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    "Noto Color Emoji";
+}
+
+/* Opsional: paksa font default body */
+body {
+  font-family: var(--font-sans);
+}
